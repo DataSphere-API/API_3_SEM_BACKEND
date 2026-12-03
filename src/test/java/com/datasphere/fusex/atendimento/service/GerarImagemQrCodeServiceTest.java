@@ -1,5 +1,6 @@
 package com.datasphere.fusex.atendimento.service;
 
+import com.datasphere.fusex.guiaproc.GuiaProcRepository;
 import com.google.zxing.BinaryBitmap;
 import com.google.zxing.MultiFormatReader;
 import com.google.zxing.client.j2se.BufferedImageLuminanceSource;
@@ -13,12 +14,13 @@ import java.util.Base64;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertNotNull;
 import static org.junit.jupiter.api.Assertions.assertTrue;
+import static org.mockito.Mockito.mock;
 
 class GerarImagemQrCodeServiceTest {
 
     @Test
     void imagemPngPodeSerDecodificadaEContemExatamenteOCodigo() throws Exception {
-        String codigo = new GerarCodigoUnicoQrService().gerarCodigoUnicoQr();
+        String codigo = new GerarCodigoUnicoQrService(mock(GuiaProcRepository.class)).gerarCodigoUnicoQr();
         String resposta = new GerarImagemQrCodeService().gerarImagemQrCode(codigo);
 
         String prefixo = "data:image/png;base64,";

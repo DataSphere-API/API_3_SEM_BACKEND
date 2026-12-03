@@ -1,0 +1,85 @@
+FUSEx Integra - Feira de Soluções 03/12/2026
+Cola para os notebooks (dados gerados pelo seed_feira_solucoes.sql)
+Senha de todos os logins: fusex123
+
+=====================================================================
+LOGINS (CPF)
+=====================================================================
+Emissor (Mariana Costa) ............ 18609139034
+Médico  (Carlos Medeiros) .......... 08301661305
+Médica  (Ana Souza) ................ 73140628544
+Chefe FUSEx (Roberto Lima) ......... 52601815906
+Auditor (Paulo Andrade) ............ 99603082430
+Beneficiário (Fulano de Tal) ....... 99351819019
+Clínica 1 - Cardiologia ............ 62819482112
+Clínica 2 - Fisioterapia ........... 45091836233
+Clínica 3 - Laboratório ............ 28675310471
+Clínica 4 - Diagnóstico por Imagem . 31415926590   (login novo)
+
+=====================================================================
+DAR BAIXA: entrar com o login da clínica e digitar o código
+=====================================================================
+Antes da baixa, a clínica registra a sessão em Atendimentos (botão
+"Registrar sessão"). O QR só aparece para o beneficiário depois disso.
+
+--- Clínica 1 - Cardiologia (62819482112) ---
+Fulano de Tal     | Consulta cardiológica         | 9604
+Fulano de Tal     | Eletrocardiograma (ECG)       | 3152
+Beltrano da Silva | Ecocardiograma transtorácico  | 7453
+
+--- Clínica 2 - Fisioterapia (45091836233) ---
+Fulano de Tal | Fisioterapia respiratória (2/2 sessões feitas, pronta p/ baixa)
+              | 7930
+Helena Rocha  | RPG (3/5 sessões): registrar as 2 sessões que faltam e depois dar baixa
+              | 3464
+
+--- Clínica 3 - Laboratório (28675310471) ---
+Fulano de Tal | Hemograma completo            | 8225
+
+--- Clínica 4 - Diagnóstico por Imagem (31415926590) ---
+Juliana Ferreira | Ressonância magnética de joelho  | 3865
+Marcos Pereira   | Ultrassonografia de abdome total | 1576
+
+=====================================================================
+CÓDIGOS PARA MOSTRAR O SISTEMA RECUSANDO (bom para o visitante ver a regra)
+=====================================================================
+Já realizado (Clínica 1)  ........ 2531
+Guia expirada (Clínica 2) ........ 3057
+Clínica errada: logar na Clínica 1 e digitar 1576 (é da Clínica 4)
+
+=====================================================================
+O QUE CADA PERFIL ENCONTRA NO BANCO
+=====================================================================
+EMISSOR
+- 2 pré-guias em rascunho (validar ao vivo)
+- 1 pré-guia COM PENDÊNCIA (Helena: ecocardiograma pedido na Clínica 2, que não tem esse contrato)
+- 3 pré-guias APROVADAS prontas para EMITIR (geram PDF e QR na hora)
+- 1 pré-guia REPROVADA pelo chefe (com motivo e assinatura)
+
+MÉDICO / CHEFE
+- 3 pré-guias VALIDADAS aguardando aprovação (Carlos tem 1, Ana tem 2; o chefe vê todas)
+
+BENEFICIÁRIO (Fulano)
+- Guias em todos os estados: pendente, em andamento, realizada, faturada e liquidada
+- QR dos procedimentos pendentes (abrir no notebook 2 e "mostrar como no celular")
+
+CLÍNICAS (OCS)
+- Clínica 4: Raio-X da Juliana REALIZADO em 01/12, sem espelho -> criar espelho de dezembro
+- Clínica 3: Laboratório de Fulano (glicemia) REALIZADO em 02/12 -> criar espelho de dezembro
+- Clínica 3: espelho de novembro REPROVADO (valor acima do contrato) -> corrigir para R$ 60,00 e reenviar
+
+AUDITOR
+- Espelho de novembro da Clínica 1 EM ABERTO, com divergência de R$ 5,00 no ECG
+  (apresentado R$ 95, contrato R$ 90) -> reprovar ou aprovar
+- Faturas de outubro:
+    Clínica 2 ATIVA ......................... pronta para ENCAMINHAR
+    Clínica 4 ENCAMINHADA ................... pronta para APROVAR
+    Clínica 3 APROVADA ...................... pronta para LIQUIDAR
+    Clínica 1 LIQUIDADA ..................... ciclo completo (linha do tempo)
+- Fatura de novembro da Clínica 1 ATIVA (só pode ser encaminhada a partir de 06/12)
+
+ATENÇÃO
+- Guias geradas pelo script não têm PDF guardado. Para mostrar o PDF,
+  emita uma das 3 pré-guias aprovadas ao vivo.
+- Ninguém dá baixa nos códigos antes da feira: cada código só funciona uma vez.
+  Se acabar, rode o script de novo (ele reseta tudo e recria os mesmos códigos).
