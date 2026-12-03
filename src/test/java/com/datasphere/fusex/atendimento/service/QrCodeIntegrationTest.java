@@ -61,7 +61,7 @@ class QrCodeIntegrationTest {
         Long guiaId = criarGuia("EMITIDA", LocalDate.now());
         Long id = criarProcedimento(guiaId, "PENDENTE", null);
         String codigo = garantirQrDoProcedimentoService.garantirQrDoProcedimento(id);
-        assertNotNull(UUID.fromString(codigo));
+        assertTrue(codigo.matches("\\d{4}"));
         assertEquals(codigo, jdbc.queryForObject("SELECT qr FROM guia_proc WHERE id=?", String.class, id));
         assertEquals(codigo, garantirQrDoProcedimentoService.garantirQrDoProcedimento(id));
     }
@@ -135,7 +135,7 @@ class QrCodeIntegrationTest {
             iniciar.countDown();
             String codigo = primeiro.get(15, TimeUnit.SECONDS);
             assertEquals(codigo, segundo.get(15, TimeUnit.SECONDS));
-            assertNotNull(UUID.fromString(codigo));
+            assertTrue(codigo.matches("\\d{4}"));
             assertEquals(codigo, jdbc.queryForObject("SELECT qr FROM guia_proc WHERE id=?", String.class, id));
         } finally {
             iniciar.countDown();

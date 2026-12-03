@@ -21,6 +21,7 @@ import java.util.concurrent.atomic.AtomicLong;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertNotNull;
+import static org.junit.jupiter.api.Assertions.assertTrue;
 import static org.mockito.ArgumentMatchers.any;
 import static org.mockito.Mockito.times;
 import static org.mockito.Mockito.verify;
@@ -34,9 +35,9 @@ class CriarProcedimentosDaGuiaServiceTest {
     @Mock private RegistrarMudancaStatusService historico;
 
     @Test
-    void guiaComTresProcedimentosRecebeTresUuidAntesDeSalvar() {
+    void guiaComTresProcedimentosRecebeTresCodigosAntesDeSalvar() {
         var service = new CriarProcedimentosDaGuiaService(repository, buscarContrato, new ValidadeGuiaService(60),
-                historico, new GerarCodigoQrService(new GerarCodigoUnicoQrService()));
+                historico, new GerarCodigoQrService(new GerarCodigoUnicoQrService(repository)));
         var primeiro = new PreGuiaProcModel();
         var segundo = new PreGuiaProcModel();
         var terceiro = new PreGuiaProcModel();
@@ -45,7 +46,7 @@ class CriarProcedimentosDaGuiaServiceTest {
         AtomicLong ids = new AtomicLong();
         when(repository.save(any(GuiaProcModel.class))).thenAnswer(invocacao -> {
             GuiaProcModel procedimento = invocacao.getArgument(0);
-            assertNotNull(UUID.fromString(procedimento.getQr()));
+            assertTrue(procedimento.getQr().matches("\\d{4}"));
             procedimento.setId(ids.incrementAndGet());
             return procedimento;
         });
